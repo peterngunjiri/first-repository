@@ -1,0 +1,345 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2c5530;
+    --secondary-color: #4a7c59;
+    --accent-color: #8fb996;
+    --text-dark: #333333;
+    --text-light: #666666;
+    --background-light: #f8f9fa;
+    --white: #ffffff;
+    --border-color: #e0e0e0;
+    --discount-color: #e74c3c;
+    --sale-badge: #ff6b6b;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--background-light);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.google_translate_element{
+    float: right;
+
+}
+
+.header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.heading {
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    background: linear-gradient(45deg, var(--white), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    padding: 10px 0;
+}
+
+
+nav {
+    background-color: var(--white);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav_menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.nav-links a {
+    display: block;
+    padding: 1rem 1.5rem;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+    background-color: var(--background-light);
+    border-bottom: 3px solid var(--accent-color);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    background-color: var(--accent-color);
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 80%;
+    left: 10%;
+}
+
+.hero {
+    background-color: orange;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 0;
+    line-height: 1.4;
+}
+
+
+
+
+/* Picture Tiles Container */
+            .picture-tiles {
+                display: grid;
+                grid-template-rows: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+                padding: 20px 10px;
+                max-width: 200px;
+                margin: 0 auto;
+                
+            }
+
+            /* Individual Picture Tile */
+            .picture-tile {
+                position: relative;
+                border-radius: 10px;
+                overflow: hidden;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
+                aspect-ratio: 1/1;
+                background-color: #f8f9fa;
+                
+            }
+
+            .picture-tile:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            }
+
+            /* Tile Image */
+            .tile-image {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.3s ease;
+            }
+
+            .picture-tile:hover .tile-image {
+                transform: scale(1.05);
+            }
+
+            /* Tile Overlay Content */
+            .tile-content {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+                color: white;
+                padding: 20px;
+                transform: translateY(10px);
+                opacity: 0;
+                transition: all 0.3s ease;
+            }
+
+            .picture-tile:hover .tile-content {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .tile-title {
+                font-size: 1.2rem;
+                font-weight: bold;
+                margin-bottom: 5px;
+            }
+
+            .tile-description {
+                font-size: 0.9rem;
+                opacity: 0.9;
+            }
+
+            /* Button and heading styling */
+            .action-section {
+                text-align: center;
+                padding: 30px 20px;
+                margin: 20px 0;
+            }
+
+            .shop-button {
+                background-color: #ff5722;
+                color: white;
+                border: none;
+                padding: 15px 40px;
+                font-size: 1.3rem;
+                font-weight: bold;
+                border-radius: 30px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+                display: inline-block;
+                margin-bottom: 15px;
+            }
+
+            .shop-button:hover {
+                background-color: #e64a19;
+                transform: translateY(-3px);
+                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+            }
+
+            .promo-heading {
+                font-size: 1.3rem;
+                color: #2e7d32;
+                font-weight: bold;
+                margin: 0;
+                padding: 10px 20px;
+                background-color: #e8f5e9;
+                border-radius: 30px;
+                display: inline-block;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            }
+
+            /* Responsive design */
+            @media (max-width: 768px) {
+                .hero {
+                    padding: 60px 15px;
+                }
+                
+                .hero h1 {
+                    font-size: 2rem;
+                }
+                
+                .picture-tiles {
+                    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                    gap: 15px;
+                    padding: 20px 15px;
+                }
+                
+                .shop-button, .promo-heading {
+                    font-size: 1.1rem;
+                    padding: 12px 30px;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .hero {
+                    padding: 40px 10px;
+                }
+                
+                .hero h1 {
+                    font-size: 1.6rem;
+                }
+                
+                .picture-tiles {
+                    grid-template-columns: 1fr;
+                    gap: 10px;
+                }
+                
+                .shop-button, .promo-heading {
+                    font-size: 1rem;
+                    padding: 10px 25px;
+                }
+            }
+
+
+            .table-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 80%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+        }
+        
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        th:first-child {
+            border-top-left-radius: 10px;
+        }
+        
+        th:last-child {
+            border-top-right-radius: 10px;
+        }
+        
+        tbody tr {
+            border-bottom: 1px solid #e1e1e1;
+            transition: background-color 0.3s;
+        }
+        
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tbody tr:nth-child(even):hover {
+            background-color: #e9ecef;
+        }
+        
+        td {
+            padding: 15px;
+        }
